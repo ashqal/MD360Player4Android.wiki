@@ -62,11 +62,10 @@ findViewById(R.id.touchFix).setOnTouchListener(new View.OnTouchListener() {
 
 And then, you can use `setOnClickListener`
 ```java
-findViewById(R.id.bitmap_button).setOnClickListener(new View.OnClickListener() {
+findViewById(R.id.surface_view1).setOnClickListener(new View.OnClickListener() {
     @Override
     public void onClick(View v) {
-        Uri uri = getDrawableUri(R.drawable.texture);
-        MD360PlayerActivity.startBitmap(DemoActivity.this, uri);
+        Toast.makeText(VideoPlayerActivity.this, "clicked!", Toast.LENGTH_SHORT).show();
     }
 });
 ```
