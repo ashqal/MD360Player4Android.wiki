@@ -1,5 +1,4 @@
-## FEATURE
-### Enable Anti Distortion(since 2.0.0)
+## Enable Anti Distortion(since 2.0.0)
 ```java
 // init configuation
 protected MDVRLibrary createVRLibrary() {
@@ -14,7 +13,7 @@ protected MDVRLibrary createVRLibrary() {
 mVRLibrary.setAntiDistortionEnabled(true);
 ```
 
-### Eye Picker(since 2.0.0)
+## Eye Picker(since 2.0.0)
 ```java
 // setEyePickChangedListener dynamicly.
 final TextView hotspotText = (TextView) findViewById(R.id.hotspot_text);
@@ -31,10 +30,65 @@ getVRLibrary().setEyePickChangedListener(new MDVRLibrary.IPickListener() {
 getVRLibrary().eyePickEanbled(false);
 ```
 
-### Hotspot(since 2.0.0)
-Hotspot
+## Hotspot and widget(which has normal/focused/checked status) supported (since 2.0.0)
+```java
+// add hotspot dynamicly.
+private MDPosition[] positions = new MDPosition[]{
+        MDPosition.newInstance().setZ(-8.0f).setYaw(-45.0f),
+        MDPosition.newInstance().setZ(-18.0f).setYaw(15.0f).setAngleX(15),
+};
 
-### Switch projection (since 1.5.0)
+findViewById(R.id.button_add_plugin).setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        final int index = (int) (Math.random() * 100) % positions.length;
+        MDPosition position = positions[index];
+
+        // create a hotspot builder
+        MDHotspotBuilder builder = MDHotspotBuilder.create()
+                .size(4f,4f)
+                .provider(0, new AndroidDrawableProvider(android.R.drawable.star_off))
+                .provider(1, new AndroidDrawableProvider(android.R.drawable.star_on))
+                .provider(10, new AndroidDrawableProvider(android.R.drawable.checkbox_off_background))
+                .provider(11, new AndroidDrawableProvider(android.R.drawable.checkbox_on_background))
+                .listenClick(new MDVRLibrary.ITouchPickListener() {
+                    @Override
+                    public void onHotspotHit(IMDHotspot hitHotspot, MDRay ray) {
+                        if (hitHotspot instanceof MDWidgetPlugin){
+                            MDWidgetPlugin widgetPlugin = (MDWidgetPlugin) hitHotspot;
+                            widgetPlugin.setChecked(!widgetPlugin.getChecked());
+                        }
+                    }
+                })
+                .title("star" + index)
+                .position(position)
+                .status(0,1)
+                .checkedStatus(10,11);
+
+        // create a widget plugin
+        MDWidgetPlugin plugin = new MDWidgetPlugin(builder);
+        getVRLibrary().addPlugin(plugin);
+        Toast.makeText(MD360PlayerActivity.this, "add plugin position:" + position, Toast.LENGTH_SHORT).show();
+    }
+});
+
+private class AndroidDrawableProvider implements MDVRLibrary.IBitmapProvider{
+
+    private int res;
+
+    public AndroidDrawableProvider(int res) {
+        this.res = res;
+    }
+
+    @Override
+    public void onProvideBitmap(MD360BitmapTexture.Callback callback) {
+        Bitmap bitmap = BitmapFactory.decodeResource(getResources(), this.res);
+        callback.texture(bitmap);
+    }
+}
+```
+
+## Switch projection (since 1.5.0)
 ```java
 // projection mode in MDVRLibrary.java
 public static final int PROJECTION_MODE_SPHERE = 201;
@@ -63,7 +117,7 @@ protected MDVRLibrary createVRLibrary() {
 // MDVRLibrary#switchProjectionMode(Activity activity, int mode)
 ```
 
-### Motion configuration (since 1.3.0)
+## Motion configuration (since 1.3.0)
 * support sensor delay configuration in motion mode.
 ```java
 MDVRLibrary.with(this)
@@ -91,7 +145,7 @@ MDVRLibrary.with(this)
 .build(R.id.surface_view);
 ```
 
-### MD360Director Customize (since 1.2.0)
+## MD360Director Customize (since 1.2.0)
 ```java
 @Override
 protected MDVRLibrary createVRLibrary() {
@@ -114,7 +168,7 @@ private static class DirectorFactory extends MD360DirectorFactory{
 }
 ```
 
-### Click Listener
+## Click Listener
 `Builder#gesture`
 ```java
 @Override
@@ -132,7 +186,7 @@ protected MDVRLibrary createVRLibrary() {
 
 ```
 
-### Enable the pinch
+## Enable the pinch
 `Builder#pinchEnabled`
 ```java
 @Override
@@ -144,7 +198,7 @@ protected MDVRLibrary createVRLibrary() {
 }
 ```
 
-### Feature not support callback
+## Feature not support callback
 add `ifNotSupport` to builder, e.g. [VideoPlayerActivity#createVRLibrary](https://github.com/ashqal/MD360Player4Android/blob/master/app/src/main/java/com/asha/md360player4android/VideoPlayerActivity.java)
 
 ```java
