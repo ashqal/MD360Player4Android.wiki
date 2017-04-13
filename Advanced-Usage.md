@@ -1,3 +1,43 @@
+## MDView Usage(since 2.3.0)
+```java
+findViewById(R.id.button_add_md_view).setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        TextView textView = new TextView(activity);
+        textView.setBackgroundColor(0x55FFCC11);
+        textView.setText("Hello world.");
+
+        MDViewBuilder builder = MDViewBuilder.create()
+                .provider(textView, 400/*view width*/, 100/*view height*/)
+                .size(4, 1)
+                .position(MDPosition.newInstance().setZ(-12.0f))
+                .title("md view")
+                .tag("tag-md-text-view")
+                ;
+
+        MDAbsView mdView = new MDView(builder);
+        plugins.add(mdView);
+        getVRLibrary().addPlugin(mdView);
+    }
+});
+
+findViewById(R.id.button_update_md_view).setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        MDAbsView mdView = getVRLibrary().findViewByTag("tag-md-text-view");
+        if (mdView != null){
+            TextView textView = mdView.castAttachedView(TextView.class);
+            textView.setText("Cheer up!");
+            textView.setBackgroundColor(0x8800FF00);
+
+            // You should call MDView#invalidate 
+            // to notify the vrlib after android view changed.
+            mdView.invalidate();
+        }
+    }
+});
+```
+
 ## Enable Anti Distortion(since 2.0.0)
 ```java
 // init configuation
@@ -43,14 +83,12 @@ findViewById(R.id.button_add_plugin).setOnClickListener(new View.OnClickListener
     public void onClick(View v) {
         final int index = (int) (Math.random() * 100) % positions.length;
         MDPosition position = positions[index];
-
-        // create a hotspot builder
-        MDHotspotBuilder builder = MDHotspotBuilder.create()
+        MDHotspotBuilder builder = MDHotspotBuilder.create(new AndroidProvider(activity))
                 .size(4f,4f)
-                .provider(0, new AndroidDrawableProvider(android.R.drawable.star_off))
-                .provider(1, new AndroidDrawableProvider(android.R.drawable.star_on))
-                .provider(10, new AndroidDrawableProvider(android.R.drawable.checkbox_off_background))
-                .provider(11, new AndroidDrawableProvider(android.R.drawable.checkbox_on_background))
+                .provider(0, activity, android.R.drawable.star_off)
+                .provider(1, activity, android.R.drawable.star_on)
+                .provider(10, activity, android.R.drawable.checkbox_off_background)
+                .provider(11, activity, android.R.drawable.checkbox_on_background)
                 .listenClick(new MDVRLibrary.ITouchPickListener() {
                     @Override
                     public void onHotspotHit(IMDHotspot hitHotspot, MDRay ray) {
@@ -65,25 +103,32 @@ findViewById(R.id.button_add_plugin).setOnClickListener(new View.OnClickListener
                 .status(0,1)
                 .checkedStatus(10,11);
 
-        // create a widget plugin
         MDWidgetPlugin plugin = new MDWidgetPlugin(builder);
+
+        plugins.add(plugin);
         getVRLibrary().addPlugin(plugin);
         Toast.makeText(MD360PlayerActivity.this, "add plugin position:" + position, Toast.LENGTH_SHORT).show();
     }
 });
 
-private class AndroidDrawableProvider implements MDVRLibrary.IBitmapProvider{
+// android impl
+private class AndroidProvider implements MDVRLibrary.IImageLoadProvider {
 
-    private int res;
+    Activity activity;
 
-    public AndroidDrawableProvider(int res) {
-        this.res = res;
+    public AndroidProvider(Activity activity) {
+        this.activity = activity;
     }
 
     @Override
-    public void onProvideBitmap(MD360BitmapTexture.Callback callback) {
-        Bitmap bitmap = BitmapFactory.decodeResource(getResources(), this.res);
-        callback.texture(bitmap);
+    public void onProvideBitmap(Uri uri, MD360BitmapTexture.Callback callback) {
+        try {
+            Bitmap bitmap = BitmapFactory.decodeStream(activity.getContentResolver().openInputStream(uri));
+            callback.texture(bitmap);
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        }
+
     }
 }
 ```
