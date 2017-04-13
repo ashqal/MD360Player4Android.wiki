@@ -1,6 +1,10 @@
 ## Release Note
+**2.3.0**
+* support drawing the android view which attached to the MDView.
+* Cardboard motion upgrade.
+* bug fix.
 
-**2.0.5.beta**
+**2.1.0**
 * bug fix.
 * add anti-distortion support.
 * hotspot and widget(which has normal/focused/checked status) supported.
