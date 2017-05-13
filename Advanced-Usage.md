@@ -1,3 +1,60 @@
+## Director Pitch/Yaw/Pitch(since 2.4.0)
+* value setter
+```
+getVRLibrary().updateCamera().setEyeZ(18).setPitch(90)
+```
+
+* value getter
+```
+getVRLibrary().getDirectorBrief()
+
+// the brief is like this
+public class MDDirectorBrief {
+    private float pitch;
+    private float yaw;
+    private float roll;
+}
+```
+
+* value limit
+```
+getVRLibrary().setDirectorFilter(filter);
+```
+or
+```
+@Override
+protected MDVRLibrary createVRLibrary() {
+    return MDVRLibrary.with(this)
+            ...
+            .directorFilter(filter)
+            .build(R.id.gl_view);
+}
+```
+
+the sample impl of filter like this,
+```
+filter = new MDVRLibrary.DirectorFilterAdatper() {
+    @Override
+    public float onFilterPitch(float input) {
+        // limit from -70 to 70
+        if (input > 70){
+            return 70;
+        }
+
+        if (input < -70){
+            return -70;
+        }
+
+        return input;
+    }
+
+    @Override
+    public float onFilterYaw(float input) {
+        return super.onFilterYaw(input);
+    }
+};
+```
+
 ## MDView Usage(since 2.3.0)
 ```java
 findViewById(R.id.button_add_md_view).setOnClickListener(new View.OnClickListener() {
