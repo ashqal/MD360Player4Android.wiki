@@ -1,4 +1,4 @@
-## Director Pitch/Yaw/Pitch(since 2.4.0)
+## Director Pitch/Yaw/Roll(since 2.4.0)
 * value setter
 ```
 getVRLibrary().updateCamera().setEyeZ(18).setPitch(90)
