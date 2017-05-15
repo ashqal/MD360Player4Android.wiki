@@ -1,4 +1,11 @@
 ## Release Note
+**2.4.0**
+* Picker reactor. It will be called in main thread.
+* Add director camera update. You can update the pitch/yaw/pitch value in runtime.
+* Get pitch/yaw/pitch value in runtime.
+* Limit the value of pitch/yaw/pitch supported.
+* bug fix.
+
 **2.3.0**
 * support drawing the android view which attached to the MDView.
 * Cardboard motion upgrade.
