@@ -5,7 +5,7 @@
 * d) 支持任意视频播放器，只要这个播放器有setSurface方法，比如EXO Player、MediaPlayer、奥点的[NodeMediaClient-Android](https://github.com/NodeMedia/NodeMediaClient-Android)
 
 ##Q2 进度条？播放停止？重播？缓冲回调？心跳包？
-这些都是播放器做的事情，所有的接口都来自播放器，MD库并不提供这些操作，所以MD库可以很方便的接入现有的项目中，视频大厂的朋友们来快来试试吧！
+这些都是播放器做的事情，所有的接口都来自播放器，MD库并不提供这些操作，所以MD库可以很方便的接入现有的项目中。可以参考[@wheat7](https://github.com/wheat7)提供的播放器实现教程[从零开始打造一个VR视频播放器-VRPlayer源码分析](http://www.jianshu.com/p/c7a3b1acb8b1)
 
 ##Q3 这个库目前支持哪些功能？
 热点，头控，反畸变，双鱼眼拼接，3D（左右、上下），球体，鱼眼半球（上下180度，上下230度），原视频直接渲染
