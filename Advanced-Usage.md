@@ -1,3 +1,57 @@
+## Cubemap(since 2.5.0)
+```
+@Override
+protected MDVRLibrary createVRLibrary() {
+    return MDVRLibrary.with(this)
+            .displayMode(MDVRLibrary.DISPLAY_MODE_NORMAL)
+            .interactiveMode(MDVRLibrary.INTERACTIVE_MODE_TOUCH)
+            .projectionMode(MDVRLibrary.PROJECTION_MODE_CUBE) // needed
+            .asCubemap(new MDVRLibrary.ICubemapProvider() {
+                @Override
+                public void onProvideCubemap(MD360CubemapTexture.Callback callback, int cubeFace) {
+                    Log.d(TAG, "Load face: " + cubeFace);
+
+                    switch(cubeFace) {
+                        case MD360CubemapTexture.CUBE_FRONT:
+                            nextUri = getDrawableUri(R.drawable.cube_front);
+                            break;
+                        case MD360CubemapTexture.CUBE_BACK:
+                            nextUri = getDrawableUri(R.drawable.cube_back);
+                            break;
+                        case MD360CubemapTexture.CUBE_TOP:
+                            nextUri = getDrawableUri(R.drawable.cube_top);
+                            break;
+                        case MD360CubemapTexture.CUBE_BOTTOM:
+                            nextUri = getDrawableUri(R.drawable.cube_bottom);
+                            break;
+                        case MD360CubemapTexture.CUBE_LEFT:
+                            nextUri = getDrawableUri(R.drawable.cube_left);
+                            break;
+                        case MD360CubemapTexture.CUBE_RIGHT:
+                            nextUri = getDrawableUri(R.drawable.cube_right);
+                            break;
+                        default:
+                                return;
+                    }
+
+                    loadImage(currentUri(), callback);
+                }
+
+                @Override
+                public void onReady() {
+                    // This can be used to hide a loading view and show the library view
+                    Toast.makeText(CubemapPlayerActivity.this, "CubeMap Ready", Toast.LENGTH_SHORT).show();
+                    cancelBusy();
+                }
+            })
+            .pinchEnabled(true)
+            .build(findViewById(R.id.gl_view));
+}
+```
+
+## Working with RecyclerView(since 2.5.0)
+[RecyclerViewActivity.java](https://github.com/ashqal/MD360Player4Android/blob/master/app/src/main/java/com/asha/md360player4android/RecyclerViewActivity.java)
+
 ## Director Pitch/Yaw/Roll(since 2.4.0)
 * value setter
 ```
