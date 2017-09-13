@@ -1,5 +1,10 @@
 ## Release Note
-**2.4.0**
+**2.5.0**
+* Cubemap supported.
+* Working with RecyclerView supported.
+* bug fix.
+
+**2.4.1**
 * Picker reactor. It will be called in main thread.
 * Add director camera update. You can update the pitch/yaw/pitch value in runtime.
 * Get pitch/yaw/pitch value in runtime.
